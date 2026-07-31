@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Isabel ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Arial,sans-serif;overflow:hidden;background:radial-gradient(circle at top,#050816,#000);color:white;}
+canvas{position:fixed;inset:0;z-index:-2;}
+.glow{position:fixed;width:600px;height:600px;background:radial-gradient(circle,rgba(255,80,170,.25),transparent 60%);filter:blur(60px);animation:float 12s infinite alternate;z-index:-1;}
+@keyframes float{from{transform:translate(10vw,10vh);}to{transform:translate(60vw,60vh);}}
+.center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:90%;}
+.card{background:rgba(255,255,255,.08);padding:45px;border-radius:25px;backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.15);max-width:650px;margin:auto;}
+#text{min-height:120px;margin:20px 0;color:rgba(255,255,255,.85);line-height:1.7;}
+#proposal{display:none;font-size:1.6rem;color:#ffb6e6;font-weight:bold;margin-bottom:15px;}
+button{margin-top:15px;padding:14px 32px;border:none;border-radius:40px;cursor:pointer;font-size:1rem;transition:.3s;background:linear-gradient(45deg,#ff4f9a,#ff8bd1);color:#fff;}
+button:hover{transform:scale(1.05);}
+.heart{position:fixed;top:-20px;animation:fall linear forwards;z-index:999;pointer-events:none;}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0;}}
+</style></head><body>
+<canvas id="bg"></canvas><div class="glow"></div>
+<audio id="music" loop><source src="mp3.mp3" type="audio/mpeg"></audio>
+<div class="center"><div class="card" id="card">
+<h1> ❤️ Isabel Sérgio Machaieie</h1><div id="text"></div>
+<div id="proposal">QUERES NAMORAR COMIGO? ❤️</div>
+<button id="yes" style="display:none;">Sim ❤️</button>
+</div></div>
+<script>
+const canvas=document.getElementById("bg"),ctx=canvas.getContext("2d");
+canvas.width=innerWidth;canvas.height=innerHeight;
+let stars=[];for(let i=0;i<180;i++)stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2,d:Math.random()*.5});
+(function draw(){ctx.fillStyle="black";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="white";stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();s.y+=s.d;if(s.y>canvas.height)s.y=0;});requestAnimationFrame(draw);})();
+const msg=`Há 7 meses a vida me deu a oportunidade de conhecer uma pessoa incrível.
+Uma amiga especial, uma colega extraordinária e alguém que conquistou um espaço muito importante no meu coração.
+Desde que te conheci, cada conversa, cada sorriso e cada momento ao teu lado tornaram os meus dias melhores. Você é uma pessoa incrível, inteligente, carinhosa e muito especial para mim.
+Nestes sete meses, percebi que o que sinto por você cresceu de uma amizade para algo muito maior.`;
+let i=0,textEl=document.getElementById("text");
+(function type(){if(i<msg.length){textEl.innerHTML+=msg[i++];setTimeout(type,80);}else setTimeout(showProposal,5500);})();
+function showProposal(){textEl.innerHTML="";proposal.style.display="block";yes.style.display="inline-block";}
+const music=document.getElementById("music");
+yes.onclick=()=>{
+music.play();
+setInterval(createHeart,120);
+card.innerHTML=`
+<div style="margin-top:18px;color:#ffb6e6;">✨03/08/26✨</div>
+<div id="countdown" style="margin-top:8px;font-size:1rem;color:#fff;font-weight:bold;"></div>
+<h1>💕 Isabel Sérgio Machaieie 💖</h1>
+<div style="margin-top:18px;color:#ffb6e6;">&</div>
+<h1>💖 Ezley Celso Matsimbe 💕</h1>
+<div style="margin-top:18px;color:#ffb6e6;">✨ Agora oficialmente começamos uma linda história juntos! ❤️✨</div>`;
+updateCountdown();
+setInterval(updateCountdown,1000);
+};
+function updateCountdown(){
+ const target=new Date("2026-08-03T00:00:00"),now=new Date(),diff=target-now,el=document.getElementById("countdown");
+ if(!el)return;
+ if(diff<=0){el.innerHTML="❤️ Hoje é o grande dia! ❤️";return;}
+ const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+ el.innerHTML=`Faltam ${d} dias, ${h}h ${m}m ${s}s`;
+}
+function createHeart(){const sy=["❤️","💖","💕","💘","✨"],h=document.createElement("div");h.className="heart";h.innerHTML=sy[Math.floor(Math.random()*sy.length)];h.style.left=Math.random()*100+"vw";h.style.fontSize=(14+Math.random()*25)+"px";h.style.animationDuration=(2+Math.random()*3)+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),6000);}
+</script></body></html>
